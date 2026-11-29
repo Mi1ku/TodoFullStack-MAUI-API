@@ -1,0 +1,21 @@
+# This folder also contains unrelated local workspaces; keep this repository scoped.
+/*/
+!/TodoApi/
+!/TodoMauiApp/
+!/screenshots/
+
+# Build output
+**/bin/
+**/obj/
+.vs/
+.idea/
+
+# Local databases and IDE files
+*.db
+*.db-shm
+*.db-wal
+*.user
+*.suo
+
+# Local-only interview notes
+/INTERVIEW_CHEATSHEET.md

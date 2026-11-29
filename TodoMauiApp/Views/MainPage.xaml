@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:TodoMauiApp.Models"
+             xmlns:vm="clr-namespace:TodoMauiApp.ViewModels"
+             x:Class="TodoMauiApp.Views.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="Everyday Tasks"
+             BackgroundColor="{StaticResource Canvas}">
+    <Grid Padding="28,24" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="18">
+        <VerticalStackLayout Spacing="4">
+            <Label Text="YOUR DAY, IN FOCUS"
+                   FontSize="12"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Accent}" />
+            <Label Text="Everyday Tasks"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Ink}" />
+            <Label Text="A little progress adds up."
+                   FontSize="15"
+                   TextColor="{StaticResource Muted}" />
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Padding="8"
+                BackgroundColor="{StaticResource Card}"
+                Stroke="#E4E7EC"
+                StrokeShape="RoundRectangle 16">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry Placeholder="What would you like to do?"
+                       Text="{Binding NewTaskTitle}"
+                       ReturnCommand="{Binding AddCommand}"
+                       ClearButtonVisibility="WhileEditing"
+                       BackgroundColor="White"
+                       TextColor="{StaticResource Ink}"
+                       PlaceholderColor="{StaticResource Muted}"
+                       VerticalOptions="Center" />
+                <Button Grid.Column="1"
+                        Text="Add"
+                        Command="{Binding AddCommand}"
+                        BackgroundColor="{StaticResource Accent}"
+                        TextColor="White"
+                        CornerRadius="12"
+                        Padding="18,11" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <Label Text="Your tasks"
+                   FontSize="19"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Ink}"
+                   VerticalOptions="Center" />
+            <Button Grid.Column="1"
+                    Text="Refresh"
+                    Command="{Binding LoadCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource Accent}"
+                    Padding="10,4" />
+        </Grid>
+
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Tasks}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Spacing="8"
+                                     Padding="16"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center">
+                    <Label Text="Nothing on your list yet"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Ink}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="Add a task above to get started."
+                           FontSize="14"
+                           TextColor="{StaticResource Muted}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:TodoItem">
+                    <Border Margin="0,0,0,10"
+                            Padding="14,10"
+                            BackgroundColor="{StaticResource Card}"
+                            Stroke="#E9ECF2"
+                            StrokeShape="RoundRectangle 14">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <CheckBox IsChecked="{Binding IsDone, Mode=TwoWay}"
+                                      CheckedChanged="OnTaskCheckedChanged"
+                                      Color="{StaticResource Accent}"
+                                      VerticalOptions="Center" />
+                            <Label Grid.Column="1"
+                                   Text="{Binding Title}"
+                                   FontSize="15"
+                                   TextColor="{StaticResource Ink}"
+                                   VerticalOptions="Center"
+                                   LineBreakMode="WordWrap" />
+                            <Button Grid.Column="2"
+                                    Text="Delete"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=DeleteCommand}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#FFF1F2"
+                                    TextColor="#BE123C"
+                                    CornerRadius="10"
+                                    Padding="12,7"
+                                    VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <VerticalStackLayout Grid.Row="4" Spacing="6">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Accent}" />
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   TextColor="#B42318"
+                   FontSize="13" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
