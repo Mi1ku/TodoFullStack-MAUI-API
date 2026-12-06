@@ -85,11 +85,11 @@ The Windows client calls `http://localhost:5050`; the Android emulator calls the
 
 ## Author
 
-**Mikołaj Andrzej Kuś (Mi1ku)** — [GitHub profile](https://github.com/Mi1ku) — created Everyday Tasks. This project showcases his work with C#, .NET MAUI, ASP.NET Core Minimal APIs, REST, and SQLite.
+**Mi1ku** — [Website](https://76mikus.pl) — created Everyday Tasks. This project showcases work with C#, .NET MAUI, ASP.NET Core Minimal APIs, REST, and SQLite.
 
 ## Legal notice
 
-Copyright © 2026 Mikołaj Andrzej Kuś (Mi1ku). The original source code and project documentation in this repository are authored by Mi1ku. All rights reserved. This notice does not grant permission to copy, modify, or redistribute the project.
+Copyright © 2026 Mi1ku. All rights reserved. This notice does not grant permission to copy, modify, or redistribute the project.
 
 ## Notes
 
